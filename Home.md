@@ -1,122 +1,121 @@
 # AutoTools (Configure and Make) Build Helper Script
+Please navigate the wiki via the Page List to the right.
 
---------
-Contents
-========
-
-1 ... Project Description
-
-2 ... AutoTools (configure and make) Installation
-
-3 ... Ubuntu Installation
-
-4 ... Debian and Raspbian Installation
+## Project Description
+This project produces a helper script for AutoTools projects. It has two main
+goals; to reduce repetitive typing of some AutoTools commands, and, to afford a
+more standard interface for the programmer across AutoTools projects.
 
 
+## Design
+At the command line level the script offers it's own options and option
+pass-through, the latter passes arguments unparsed and untouched straight to the
+configure command line. For example:-
 
--------------------------
-1 ... Project Description
-=========================
+	acmbuild.sh --config .. -- --prefix=/usr
 
-This is a simple script to reduce repetitive typing of some AutoTools commands.
+In this case --config is an acmbuild.sh option to configure the project and
+anything after the " -- " is passed untouched to configure, invoking:-
 
+	configure --prefix=/usr
+
+
+The acmbuild.sh options come in two flavours; action options and enabling
+options.
+
+b, c, C, D, F, g and T are action options. -b, for instance will run make,
+whereas -D will run make dist.
+
+The rest, (apart from help and version), are enabling options. Invariably these are implemented merely by passing an enable argument to configure. For example
+
+	acmbuild.sh --config --debug ..
+
+will run
+
+	configure --enable-debug=yes
+
+That is all. For it to be meaningful the developer must process this argument
+in configure. The script does not know if the option is sensible, or indeed, if
+it is supported by configure, so, in the above example, if the developer had not
+written code in configure to process this argument, configure will issue a
+warning and then just ignore the option.
+
+
+## Implementation
+The project functionality is implemented as two scripts; acmbuild.sh and
+bootstrap.sh. acmbuild.sh does nothing more than invoke bootstrap.sh with the
+same arguments. This means that all the functionality is in bootstrap.sh. On
+project install both scripts are installed but only acmbuild.sh is installed in
+the PATH. So all usage is via acmbuild.sh. The reason for this is that it
+enables a secondary usage of bootstrap.sh. bootstrap.sh can be copied and pasted
+into the project-root of all AutoTools project to provide a simplified and
+standardised build bootstrap as is generally recommended. This eliminates any
+possible confusion as to which version of bootstrap.sh is being used whilst also
+obviating any dependency on this project.
+
+
+## Options
 The script offers the following options:-
--b, --build make the project.
 
--c, --config configure the project.
+	-a, --at-only
+		during testing and for an AutoTools-only install, some build
+		changes are required. e.g. You may reference an external Java
+		jar in datadir but in AT builds and installations this may
+		expand to /usr/local/share... So a substitution is required for
+		this scenario.
 
--C, --distcheck perform a normal make distcheck.
+	-b, --build
+		make the project.
 
--d, --debug build with appropriate debug flags.
+	-c, --config
+		configure the project.
 
--D, --dist perform a make dist.
+	-C, --distcheck
+		perform a normal make distcheck.
 
--F, --distcheckfake run a make distcheck using a fake AT standard directory as a
-substitute for an absolute path which distcheck does not support.
+	-d, --debug
+		build with appropriate debug flags.
 
--g, --gnulib run gnulib-tool --update. Checks for the existence of the cache
-file proj-root/m4/gnulib-cache.m4. If it does not exist the update is not run.
+	-D, --dist
+		perform a make dist.
 
--h, --help prints usage information.
+	-F, --distcheckfake
+		run a make distcheck using a fake AT standard directory as a
+		substitute for an absolute path which distcheck does not
+		support.
 
--s, --sparse pass --enable-sparse=yes to configure.
+	-g, --gnulib
+		run gnulib-tool --update. Checks for the existence of the cache
+		file proj-root/m4/gnulib-cache.m4. If it does not exist the
+		update is not run.
 
--T, --source-tarball perform a make srctarball to build a source tarball.
+	-h, --help
+		prints usage information.
 
--V, --version prints version information
+	-H, --header-check
+		show include stack depth
+
+	-s, --sparse
+		pass --enable-sparse=yes to configure.
+
+	-t, --testing-hacks
+		some build changes may be required for testing purposes. e.g. A
+		script may invoke a project jar file which when installed will
+		be somewhere under datadir, but during testing it is in the
+		project tree.
+
+	-T, --source-tarball
+		perform a make srctarball to build a source tarball.
+
+	-v, --verbose
+		emit extra information
+
+	-V, --version
+		prints version information
 
 Options b build, C distcheck, D dist, F distcheckfake and T source-tarball are
 mutually exclusive.
 
-Options d debug, F distcheckfake and s sparse are enabled by configure so
-require option c config.
-
-
--------------------------------------------------
-2 ... AutoTools (configure and make) Installation
-=================================================
-
-a) ... Download either the source or distribution tarball (the .tar.gz file)
-	from:-
-* 	https://github.com/m-grant-prg/acmbuild/releases
-
-b) ... Extract the tarball preserving the directory structure.
-
-c) ... cd to the directory created.
-
-d) ... If you downloaded the source tarball type 'autoreconf -if'
-
-e) ... Type './configure'
-
-f) ... As root or sudo, type 'make install clean'
-
-(Quote marks are for textual clarity only).
-
-To uninstall the package:
-
-1 ... cd to the directory created in the above install process.
-
-2 ... As root or sudo, type 'make uninstall clean'
-
-
--------------------------
-3 ... Ubuntu Installation
-=========================
-This script is available as an Ubuntu package hosted in a Personal Package
-Archive (PPA). If you add this PPA to your software sources then you can easily
-install, update and remove the package.
-
-To view the details of this PPA please follow the link below:-
-* 	https://code.launchpad.net/~m-grant-prg/+archive/ubuntu/utils
-
-
-To add this PPA to your system please type the following:-
-* 	sudo apt-get install software-properties-common
-* 	sudo add-apt-repository ppa:m-grant-prg/utils
-*  	sudo apt-get update
-
-To install this script on your system for use please type the following:-
-*  	sudo apt-get update
-*  	sudo apt-get install acmbuild
-
-To uninstall this package at any time please type:-
-* 	sudo apt-get remove acmbuild
-
-
---------------------------------------
-4 ... Debian and Raspbian Installation
-======================================
-Debian and Raspbian packages can be installed from a repository hosted at Bintray:-
-
-To add this repository to your system please type the following:-
-* 	sudo apt-get install software-properties-common apt-transport-https
-* 	sudo add-apt-repository 'deb https://dl.bintray.com/mgrantprg/utils stretch stable'
-*  	wget -qO - https://bintray.com/user/downloadSubjectPublicKey?username=mgrantprg | sudo apt-key add -
-*  	sudo apt-get update
-
-To install this script on your system for use please type the following:-
-*  	sudo apt-get update
-*  	sudo apt-get install acmbuild
-
-To uninstall this package at any time please type:-
-* 	sudo apt-get remove acmbuild
+Options a at-only, d debug, F distcheckfake, H header-check, s sparse,
+t testing-hacks and v verbose  are enabled by configure so require option c
+config.
