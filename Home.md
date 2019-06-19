@@ -26,7 +26,7 @@ configure.
 The acmbuild.sh options come in two flavours; action options and enabling
 options.
 
-b, c, C, D, F, g and T are action options. -b, for instance will run make,
+b, c, C, D, F, g, K and T are action options. -b, for instance will run make,
 whereas -D will run make dist.
 
 The rest, (apart from help and version), are enabling options. Invariably these are implemented merely by passing an enable argument to configure. For example
@@ -97,6 +97,9 @@ The script offers the following options:-
 
 	-H, --header-check
 		show include stack depth
+
+	-K, --check
+		run make check
 
 	-s, --sparse
 		pass --enable-sparse=yes to configure.
