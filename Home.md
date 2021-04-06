@@ -123,4 +123,4 @@ verbose  are enabled by configure so require option c config.
 Blog
 ----
 Occasionally useful blogs about my projects and development and packaging environments can be found at:
-https://swbitsnpieces.blogspot.com
+[https://techmiscellany.tech.blog/](https://techmiscellany.tech.blog/)
