@@ -26,8 +26,7 @@ configure.
 The acmbuild.sh options come in two flavours; action options and enabling
 options.
 
-b, c, C, D, g, K and T are action options. -b, for instance will run make,
-whereas -D will run make dist.
+b,  c, C, D, g, i, K, S and T are action options. -b, for instance will run make, whereas -D will run make dist. (p just  sets  the  number  of parallel jobs make will use).
 
 The rest, (apart from help and version), are enabling options. Invariably these are implemented merely by passing an enable argument to configure. For example
 
@@ -60,65 +59,95 @@ obviating any dependency on this project.
 ## Options
 The script offers the following options:-
 
-	-a, --at-only
-		during testing and for an AutoTools-only install, some build
-		changes are required. e.g. You may reference an external Java
-		jar in datadir but in AT builds and installations this may
-		expand to /usr/local/share... So a substitution is required for
-		this scenario.
+       -a, --at-only
+              during  testing  and  for  an AutoTools-only install, some build
+              changes are required. e.g. You may reference  an  external  Java
+              jar  in  datadir but in AT builds and installations this may ex‐
+              pand to /usr/local/share... So a substitution  is  required  for
+              this scenario.
 
-	-b, --build
-		make the project.
+       -A, --analyzer
+              enable compiler analyzer output.
 
-	-c, --config
-		configure the project.
+       -b, --build
+              make the project.
 
-	-C, --distcheck
-		perform a normal make distcheck.
+       -c, --config
+              configure the project.
 
-	-d, --debug
-		build with appropriate debug flags.
+       -C, --distcheck
+              perform a normal make distcheck.
 
-	-D, --dist
-		perform a make dist.
+       --CC compiler
+              Specify a compiler to use. Functionally equivalent to:-
+              bootstrap.sh -c . -- CC=compiler
+              More ephemerally, as a one-off you can use:-
+              make CC=compiler
 
-	-g, --gnulib
-		run gnulib-tool --update. Checks for the existence of the cache
-		file proj-root/m4/gnulib-cache.m4. If it does not exist the
-		update is not run.
+       -d, --debug
+              build with appropriate debug flags.
 
-	-h, --help
-		prints usage information.
+       -D, --dist
+              perform a make dist.
 
-	-H, --header-check
-		show include stack depth
+       -g, --gnulib
+              run  gnulib-tool --update. Checks for the existence of the cache
+              file proj-root/m4/gnulib-cache.m4. If it does not exist the  up‐
+              date is not run.
 
-	-K, --check
-		run make check
+       -h, --help
+              prints usage information.
 
-	-s, --sparse
-		pass --enable-sparse=yes to configure.
+       -H, --header-check
+              show include stack depth
 
-	-t, --testing-hacks
-		some build changes may be required for testing purposes. e.g. A
-		script may invoke a project jar file which when installed will
-		be somewhere under datadir, but during testing it is in the
-		project tree.
+       -i, --iwyu
+              Run clang's include-what-you-use to analyse header file usage.
+              include-what-you-use  invokes the clang compiler, so this option
+              automatically sets clang as the compiler and requires  that  op‐
+              tion c is specified.
 
-	-T, --source-tarball
-		perform a make srctarball to build a source tarball.
+       -K, --check
+              run make check
 
-	-v, --verbose
-		emit extra information
+       -m, --config-menu
+              invoke menu of configurable options. The only thing fixed is the
+              script name, configurable-options.sh in the project root  direc‐
+              tory. Usually this would be expected to have a dialog interface.
 
-	-V, --version
-		prints version information
+       -p[X], --parallel-jobs[=X]
+              if  X  is specified then make runs with X parallel jobs. If X is
+              not specified then make will run with the same number of jobs as
+              processors.  If  this option is not specified then make runs se‐
+              quentially.
 
-Options b build, C distcheck, D dist and T source-tarball are mutually 
-exclusive.
+       -s, --sparse
+              pass --enable-sparse=yes to configure.
 
-Options a at-only, d debug, H header-check, s sparse, t testing-hacks and v 
-verbose  are enabled by configure so require option c config.
+       -S, --scan-build
+              Run clang's scan-build static analyser.
+
+       -t, --testing-hacks
+              some build changes may be required for testing purposes.  e.g. A
+              script  may  invoke a project jar file which when installed will
+              be somewhere under datadir, but during  testing  it  is  in  the
+              project tree.
+
+       -T, --source-tarball
+              perform a make srctarball to build a source tarball.
+
+       -v, --verbose
+              emit extra information
+
+       -V, --version
+              prints version information
+
+       Options  b build, C distcheck, D dist and T source-tarball are mutually
+       exclusive.
+
+       Options a at-only, A analyzer, CC, d debug, H header-check, i  iwyu,  m
+       menu-config,  s sparse, S scan-build, t testing-hacks and v verbose are
+       enabled by configure so require option c config.
 
 Blog
 ----
